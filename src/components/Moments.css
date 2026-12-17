@@ -1,0 +1,133 @@
+.moments {
+  padding: var(--section) 0;
+  background: var(--paper);
+}
+
+.moments__head {
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.moments__head h2 {
+  color: var(--green);
+  margin-top: 18px;
+}
+
+.moments__head h2 em {
+  color: var(--leaf);
+  font-weight: 300;
+}
+
+/* Desktop: cartaz alto à esquerda; capa larga e post quadrado + nota à direita */
+.moments__grid {
+  display: grid;
+  /* larguras calculadas para o cartaz (1440×1576) terminar na mesma altura da coluna direita */
+  grid-template-columns: minmax(0, 0.45fr) minmax(0, 0.275fr) minmax(0, 0.275fr);
+  grid-template-areas:
+    'poster banner banner'
+    'poster post note';
+  gap: clamp(16px, 2vw, 28px);
+  align-items: start;
+}
+
+.moments figure {
+  margin: 0;
+  overflow: hidden;
+  background: var(--sage);
+}
+
+.moments figure img {
+  width: 100%;
+  height: auto;
+  transition: transform 1.2s var(--ease);
+}
+
+.moments figure:hover img {
+  transform: scale(1.03);
+}
+
+.moments__poster { grid-area: poster; }
+.moments__banner { grid-area: banner; }
+.moments__post   { grid-area: post; }
+
+.moments__note {
+  grid-area: note;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(22px, 2.4vw, 32px);
+  background: var(--forest);
+  color: rgba(247, 242, 232, 0.82);
+}
+
+.moments__note > svg {
+  color: var(--moss);
+}
+
+.moments__note h3 {
+  color: var(--cream);
+  font-size: clamp(1.35rem, 1.9vw, 1.65rem);
+}
+
+.moments__hours strong {
+  color: var(--moss);
+  font-weight: 600;
+}
+
+.moments__links {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.moments__note .text-link {
+  color: var(--cream);
+}
+
+.moments__note :focus-visible {
+  outline-color: var(--moss);
+}
+
+/* Desktop: o convite já está no cartaz; ocultar mantém a nota da altura do post */
+@media (min-width: 901px) {
+  .moments__invite { display: none; }
+}
+
+/* Tablet: capa no topo, cartaz e coluna de post + nota lado a lado */
+@media (max-width: 900px) {
+  .moments__grid {
+    /* cartaz e post lado a lado com a mesma altura; nota em faixa inteira */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.094fr);
+    grid-template-areas:
+      'banner banner'
+      'poster post'
+      'note note';
+  }
+}
+
+@media (max-width: 900px) and (min-width: 641px) {
+  .moments__note {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 24px;
+  }
+  .moments__note > svg { grid-row: 1 / 4; }
+  .moments__note h3,
+  .moments__note p { grid-column: 2; }
+  .moments__links { grid-column: 3; grid-row: 1 / 4; margin: 0; padding: 0; }
+}
+
+/* Celular: uma coluna, na ordem de leitura */
+@media (max-width: 640px) {
+  .moments__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'banner'
+      'poster'
+      'note'
+      'post';
+  }
+}

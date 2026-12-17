@@ -1,0 +1,268 @@
+/* Flora Recanto — tokens e base */
+:root {
+  color-scheme: light;
+  --forest: #0f2e1c;      /* fundo das artes da marca */
+  --green: #1d4a2c;       /* verde-escuro institucional */
+  --leaf: #556e30;        /* verde principal (artes); levemente escurecido p/ contraste AA */
+  --moss: #a3b04a;        /* verde-musgo para destaques sobre escuro */
+  --sage: #e4e9d6;        /* verde-claro de fundo */
+  --cream: #f7f2e8;
+  --paper: #fbf8f2;
+  --sand: #ecdfc9;
+  --terra: #a9603a;       /* detalhe terroso */
+  --ink: #17261c;
+  --muted: #4d5a4f;
+  --line: rgba(23, 38, 28, 0.16);
+  --line-light: rgba(247, 242, 232, 0.2);
+
+  --serif: 'Fraunces Variable', 'Fraunces', 'Georgia', 'Times New Roman', serif;
+  --sans: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --max: 1240px;
+  --gutter: clamp(20px, 5vw, 56px);
+  --section: clamp(80px, 11vw, 152px);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-optical-sizing: auto;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+}
+
+h3 {
+  font-size: clamp(1.4rem, 2vw, 1.7rem);
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+em {
+  font-style: italic;
+}
+
+section[tabindex='-1']:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--leaf);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--max) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 0.95rem/1.2 var(--sans);
+  color: var(--leaf);
+}
+
+.kicker::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+.lead {
+  font-size: clamp(1.06rem, 1.4vw, 1.2rem);
+  color: var(--muted);
+  max-width: 34em;
+}
+
+/* Botões */
+.btn {
+  --bg: var(--green);
+  --fg: var(--cream);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 26px;
+  border: 1px solid var(--bg);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 600 0.98rem/1 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+
+.btn svg {
+  transition: transform 0.3s var(--ease);
+}
+
+.btn:hover {
+  --bg: var(--leaf);
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--green);
+  border-color: var(--line);
+}
+
+.btn--ghost:hover {
+  background: var(--green);
+  color: var(--cream);
+  border-color: var(--green);
+}
+
+.btn--light {
+  --bg: var(--cream);
+  --fg: var(--forest);
+}
+
+.btn--light:hover {
+  --bg: var(--moss);
+}
+
+.btn--outline-light {
+  background: transparent;
+  color: var(--cream);
+  border-color: var(--line-light);
+}
+
+.btn--outline-light:hover {
+  background: var(--cream);
+  color: var(--forest);
+  border-color: var(--cream);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--green);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 3px;
+  transition: background-size 0.4s var(--ease);
+}
+
+.text-link:hover {
+  background-size: 100% 1px;
+}
+
+/* Revelação ao rolar — só com JS (classe .js no <html>); sem JS tudo fica visível */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  transition-delay: var(--delay, 0s);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--forest);
+  color: var(--cream);
+  border-radius: 6px;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

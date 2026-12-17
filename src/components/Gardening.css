@@ -1,0 +1,105 @@
+.garden {
+  padding: var(--section) 0;
+  background: var(--sage);
+}
+
+.garden__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(48px, 7vw, 112px);
+  align-items: start;
+}
+
+.garden__copy h2 {
+  color: var(--green);
+  margin: 18px 0 26px;
+}
+
+.garden__copy h2 em {
+  color: var(--leaf);
+  font-weight: 300;
+}
+
+.garden__topics {
+  list-style: none;
+  counter-reset: topic;
+  margin: clamp(40px, 5vw, 64px) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.garden__topics li {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 8px 28px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.garden__topics h3 {
+  font-size: 1.35rem;
+  color: var(--green);
+}
+
+.garden__topics p {
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.garden__art {
+  position: sticky;
+  top: 110px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.garden__post {
+  margin: 0;
+}
+
+.garden__post img {
+  width: 100%;
+  height: auto;
+}
+
+.garden__post--a {
+  grid-column: 3 / 13;
+  grid-row: 1;
+}
+
+.garden__post--b {
+  grid-column: 1 / 8;
+  grid-row: 2;
+  margin-top: -12%;
+  position: relative;
+  padding: 10px;
+  background: var(--sage);
+}
+
+/* Notebook e tablet: texto em largura total; as duas artes lado a lado, sem sobreposição */
+@media (max-width: 1100px) {
+  .garden__inner {
+    grid-template-columns: 1fr;
+  }
+  .garden__art {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 2.4vw, 28px);
+  }
+  .garden__post--a,
+  .garden__post--b {
+    grid-column: auto;
+    grid-row: auto;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .garden__topics li {
+    grid-template-columns: 1fr;
+  }
+  .garden__art {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,210 @@
+.hero {
+  position: relative;
+  padding: clamp(120px, 16vh, 170px) 0 clamp(64px, 9vw, 120px);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.hero__field {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 38%;
+  background: var(--sage);
+}
+
+.hero__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+
+.hero h1 {
+  margin: 0 0 28px;
+}
+
+.hero__kicker {
+  display: flex;
+  margin-bottom: 22px;
+  font-family: var(--sans);
+  letter-spacing: 0;
+}
+
+.hero__headline {
+  display: block;
+  font-size: clamp(2.8rem, 6.2vw, 5.4rem);
+  font-weight: 350;
+  line-height: 1.02;
+  color: var(--green);
+}
+
+.hero__headline em {
+  display: block;
+  color: var(--leaf);
+  font-weight: 300;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+
+.hero__info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  list-style: none;
+  margin: clamp(40px, 6vw, 72px) 0 0;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+
+.hero__info a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.3s var(--ease);
+}
+
+.hero__info a svg {
+  color: var(--leaf);
+}
+
+.hero__info a:hover {
+  color: var(--green);
+}
+
+.hero__media {
+  position: relative;
+  margin: 0;
+  justify-self: end;
+  width: 100%;
+  /* a foto original tem 480 px de largura útil: acima disso ela seria ampliada */
+  max-width: 480px;
+}
+
+.hero__frame {
+  aspect-ratio: 4 / 5;
+  border-radius: 999px 999px 4px 4px;
+  overflow: hidden;
+  background: var(--leaf);
+}
+
+.hero__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: hero-zoom 2.4s var(--ease) both;
+}
+
+.hero__quote {
+  position: absolute;
+  left: clamp(-56px, -4vw, -20px);
+  bottom: 9%;
+  max-width: 250px;
+  padding: 22px 24px;
+  text-wrap: balance;
+  background: var(--forest);
+  color: var(--cream);
+  font: italic 300 1.35rem/1.25 var(--serif);
+  animation: hero-in 1.2s 0.4s var(--ease) both;
+}
+
+.hero__quote::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  margin-bottom: 12px;
+  background: var(--moss);
+}
+
+.hero__sprig {
+  position: absolute;
+  right: -38px;
+  top: -40px;
+  width: 92px;
+  color: var(--leaf);
+  opacity: 0.55;
+}
+
+.hero__actions,
+/*x*/.hero__info {
+  animation: hero-in 1s var(--ease) both;
+}
+
+.hero h1,
+.hero .lead {
+  animation: hero-rise 0.9s var(--ease) both;
+}
+
+.hero h1 {
+  animation-delay: 0.08s;
+}
+.hero .lead {
+  animation-delay: 0.18s;
+}
+.hero__actions {
+  animation-delay: 0.26s;
+}
+/*x*/.hero__info {
+  animation-delay: 0.34s;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(16px);
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.06);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+  }
+  /* no celular/tablet a faixa verde nasce atrás da foto, não do texto */
+  .hero__field {
+    display: none;
+  }
+  .hero__media {
+    justify-self: center;
+    max-width: 420px;
+    isolation: isolate;
+  }
+  .hero__media::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 22% -50vw calc(clamp(64px, 9vw, 120px) * -1);
+    background: var(--sage);
+  }
+
+  .hero__quote {
+    left: -12px;
+    font-size: 1.15rem;
+    max-width: 200px;
+  }
+  .hero__sprig {
+    right: -16px;
+  }
+}

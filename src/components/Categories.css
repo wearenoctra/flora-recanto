@@ -1,0 +1,126 @@
+.cats {
+  padding: var(--section) 0;
+  background: var(--paper);
+}
+
+.cats__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 32px 64px;
+  align-items: end;
+  margin-bottom: clamp(48px, 6vw, 80px);
+}
+
+.cats__head h2 {
+  color: var(--green);
+  margin-top: 18px;
+}
+
+.cats__head h2 em {
+  color: var(--leaf);
+  font-weight: 300;
+}
+
+/* Zigue-zague editorial: linhas alternam largo|estreito e estreito|largo.
+   Todas as imagens têm a MESMA altura, então textos e divisórias se alinham por linha. */
+.cats__grid {
+  --media-h: clamp(300px, 30vw, 440px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(44px, 5vw, 64px) clamp(20px, 2.4vw, 32px);
+}
+
+.cat {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 7;
+}
+
+.cat--narrow {
+  grid-column: span 5;
+}
+
+.cat__media {
+  position: relative;
+  height: var(--media-h);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.cat__media--sage { background: var(--sage); }
+.cat__media--sand { background: var(--sand); }
+
+.cat__media > svg {
+  width: 100%;
+  height: 100%;
+  padding: clamp(8px, 1.5vw, 20px);
+  transition: transform 1.2s var(--ease);
+}
+
+.cat__media > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.cat:hover .cat__media > svg,
+.cat:hover .cat__media > img {
+  transform: scale(1.03);
+}
+
+.cat__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 22px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cat__body h3 {
+  color: var(--green);
+}
+
+.cat__body p {
+  color: var(--muted);
+  font-size: 0.98rem;
+  max-width: 32em;
+}
+
+.cat__link {
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 0.92rem;
+}
+
+/* Tablet: duas colunas iguais */
+@media (max-width: 900px) {
+  .cats__head {
+    grid-template-columns: 1fr;
+  }
+  .cats__grid {
+    --media-h: clamp(220px, 34vw, 300px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cat,
+  .cat--narrow {
+    grid-column: auto;
+  }
+}
+
+/* Celular: uma coluna, imagens em 4:3 */
+@media (max-width: 560px) {
+  .cats__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cat__media {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}

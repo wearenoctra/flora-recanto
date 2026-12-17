@@ -1,0 +1,29 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--green);
+  line-height: 1;
+}
+
+.logo--light {
+  color: var(--cream);
+}
+
+.logo__text {
+  display: grid;
+  gap: 5px;
+}
+
+.logo__name {
+  font: 600 1.02rem/1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.logo__sub {
+  font: 500 0.66rem/1 var(--sans);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}

@@ -1,0 +1,83 @@
+.cta {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(80px, 10vw, 140px) 0;
+  background: var(--leaf);
+  color: var(--cream);
+}
+
+.cta__mark {
+  position: absolute;
+  right: -170px;
+  bottom: -120px;
+  width: min(520px, 64vw);
+  height: auto;
+  color: var(--cream);
+  opacity: 0.07;
+  stroke-width: 1;
+}
+
+.cta__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 40px clamp(40px, 6vw, 96px);
+  align-items: end;
+}
+
+.cta h2 {
+  font-size: clamp(2.6rem, 5.6vw, 4.6rem);
+  font-weight: 350;
+  color: var(--cream);
+}
+
+.cta h2 em {
+  display: block;
+  font-weight: 300;
+  color: #e6ebcd;
+}
+
+.cta__side > p:first-child {
+  font-size: 1.12rem;
+  max-width: 26em;
+}
+
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0 18px;
+}
+
+.cta .btn--light:hover {
+  --bg: var(--forest);
+  --fg: var(--cream);
+  border-color: var(--forest);
+}
+
+.cta .btn--outline-light {
+  border-color: rgba(247, 242, 232, 0.45);
+}
+
+.cta__phone {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+.cta__phone a {
+  display: inline-block;
+  padding-block: 4px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(247, 242, 232, 0.5);
+}
+
+.cta :focus-visible {
+  outline-color: var(--cream);
+}
+
+@media (max-width: 900px) {
+  .cta__inner {
+    grid-template-columns: 1fr;
+  }
+}
